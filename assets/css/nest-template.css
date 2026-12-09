@@ -34,3 +34,4 @@ body.fur-body .tft-nb__subtitle,body.fur-body .tft-new-arrivals__subtitle{color:
 .tft-hero-split__vertical-dot{display:grid!important;place-items:center;width:44px!important;height:44px!important;background:transparent!important;box-shadow:none!important}
 .tft-hero-split__vertical-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:hsla(0,0%,100%,.45)}
 .tft-hero-split__vertical-dot--active::before{background:#fff;box-shadow:0 0 0 4px hsla(0,0%,100%,.2)}
+.nest-template-logo img{filter:none!important}

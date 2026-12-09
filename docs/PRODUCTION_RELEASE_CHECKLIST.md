@@ -6,10 +6,11 @@
 
 - [x] Build and package generated without errors.
 - [x] Static verifier passes all 68 generated HTML documents and all 18 catalogue mappings.
-- [x] Directly opened all 68 generated pages; browser checks recorded HTTP 200, no local failed assets and no JavaScript runtime errors.
-- [x] Tested all 18 product routes and images; each route has one non-empty H1.
+- [x] Before the logo integration, directly opened all 68 generated pages; browser checks recorded HTTP 200, no local failed assets and no JavaScript runtime errors.
+- [x] Before the logo integration, tested all 18 product routes and images; each route has one non-empty H1. Latest source and `dist/` static verification still passes.
 - [x] Regressed mobile filter open/close, search, category, clear, sort, sticky-header stacking, mobile menu, favorites, cart quantity/removal/clear, quote handoff, service prefills and form validation.
-- [x] Ran Lighthouse 13.7.0 on all six routes at mobile and desktop sizes for the current local build. Accessibility and Best Practices scored 100; SEO scored 100 except the intentionally `noindex` cart page (69).
+- [x] Lighthouse 13.7.0 baseline recorded on all six routes at mobile and desktop sizes before the logo integration. Accessibility and Best Practices scored 100; SEO scored 100 except the intentionally `noindex` cart page (69).
+- [ ] Rerun Lighthouse on the current logo-integrated build and a fresh Vercel preview; the prior run is not final-code evidence.
 - [ ] Improve performance and repeat Lighthouse on a fresh Vercel preview: local uncompressed-server Performance scores were 55–56 with LCP 11.1–11.7 s; public stale-preview scores were 59–80 with LCP 3.4–5.1 s. Neither provides field Core Web Vitals.
 - [ ] Verify on real iOS/Android devices, assistive technology, keyboard-only navigation and reduced-motion behavior.
 - [ ] Confirm image rights and approved product data; remove/revise unapproved catalogue entries.
@@ -19,7 +20,9 @@
 ## Client and legal approvals
 
 - [ ] Complete [CLIENT_CONFIRMATION_REQUIRED.md](./CLIENT_CONFIRMATION_REQUIRED.md).
-- [ ] Approve the logo, photography, product names/descriptions/specifications, availability and price display.
+- [x] Integrate the supplied logo with a transparent background for the website and favicon; preserve its original source.
+- [ ] Approve the final logo treatment and photography; provide clean, approved originals for photographs with embedded black logo panels.
+- [ ] Approve product names/descriptions/specifications, availability and price display.
 - [ ] Confirm WhatsApp Business number, phone/email, address, opening hours and social accounts.
 - [ ] Approve delivery, warranty, returns/refunds, custom-order and payment terms.
 - [ ] Approve customer/project references and written testimonial/media permissions.
@@ -37,7 +40,7 @@
 - [ ] Obtain explicit approval before DNS change or replacement of the currently serving WordPress site.
 - [ ] Post-cutover: run HTTP, browser, form, redirect, SEO and security-header smoke tests; monitor and retain the prior-site rollback option.
 
-Screenshots and test details are in [FINAL_QA_REPORT.md](./FINAL_QA_REPORT.md) and [qa/](./qa/). The 100 Accessibility Lighthouse score applies to the current local output; the public Vercel preview predates these fixes and must be retested after an approved preview deployment.
+Screenshots and test details are in [FINAL_QA_REPORT.md](./FINAL_QA_REPORT.md) and [qa/](./qa/). The reported 100 Accessibility Lighthouse score belongs to the pre-logo local build; the latest logo integration has not been rerun through Lighthouse. The public Vercel preview predates these fixes and must be retested after an approved preview deployment.
 
 ## Enquiry server recommendation (if approved)
 

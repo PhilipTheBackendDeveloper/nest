@@ -17,7 +17,7 @@ DIST.mkdir()
 
 files = [*ROOT.glob("*.html"), *(ROOT / "pieces").glob("*.html"), ROOT / "robots.txt", ROOT / "sitemap.xml"]
 files += [ROOT / "assets/css/style7218.css", ROOT / "assets/css/nest-template.css", ROOT / "assets/js/nest-data.js", ROOT / "assets/js/nest-template.js"]
-files += [* (ROOT / "assets/nest").glob("*.webp"), ROOT / "assets/nest/nest-logo.png"]
+files += [*(ROOT / "assets/nest").glob("*.webp"), ROOT / "assets/nest/nest-brand-logo.png", ROOT / "assets/nest/nest-brand-icon.png"]
 
 for source in files:
     target = DIST / source.relative_to(ROOT)

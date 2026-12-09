@@ -7,17 +7,18 @@
 
 The existing work was preserved on `main`; no reset, revert, production deployment, DNS change or external service/account activation was performed.
 
-Commands run after the final cart-label change:
+Latest static validation after the transparent logo integration:
 
 ```text
-python3 scripts/build.py       PASS — 23 canonical pages, 41 aliases
-python3 scripts/package.py    PASS — 98 files in dist/
-python3 scripts/verify.py dist PASS — 68 HTML pages, 18 catalogue items, local links/assets/anchors valid
+python3 scripts/build.py        PASS — 23 canonical pages, 41 aliases
+python3 scripts/package.py      PASS — 99 files in dist/
+python3 scripts/verify.py       PASS — 68 HTML pages, 18 catalogue items, local links/assets/anchors valid
+python3 scripts/verify.py dist  PASS — 68 HTML pages, 18 catalogue items, local links/assets/anchors valid
 node --check assets/js/nest-template.js PASS
-git diff --check              PASS
+git diff --check                PASS
 ```
 
-Final browser checks directly opened all 68 generated HTML URLs: all returned HTTP 200, with no local 4xx responses, failed local assets, or JavaScript runtime errors. The static verifier checked the page references. All 18 product detail pages were checked for direct access, one non-empty H1, and loadable local images.
+The earlier full browser sweep directly opened all 68 generated HTML URLs before the logo integration: all returned HTTP 200, with no local 4xx responses, failed local assets, or JavaScript runtime errors. All 18 product detail pages were checked for direct access, one non-empty H1, and loadable local images. After the logo integration, the static verifier passed on the source and packaged outputs; the representative route/viewport browser recheck is recorded below.
 
 ## Functional regression
 
@@ -47,9 +48,16 @@ The email form remains a `mailto:` handoff. No message was sent and delivery to 
 
 The purchased template gave its sticky header a higher stacking level than the mobile filter panel; the header could intercept the filter close-button click. The local fix lowers the header while the filter modal is open and places the backdrop/panel at appropriate levels. Close, backdrop and Escape interactions now pass at the top and after scrolling. The cart label also now uses correct singular/plural count copy.
 
+## Brand and visual follow-up
+
+- Integrated the user-supplied Nest logo using a transparent derivative for the header/footer and a separate transparent favicon. The original source was preserved. The logo was visually checked on light backgrounds; it no longer has a black background or the old monochrome filter.
+- Rechecked 10 representative routes at 320 px, 390 px and 1365 px (30 route/viewport combinations). No page-level horizontal overflow, failed image loads or JavaScript page errors were observed. The 18 product URLs remain covered by the direct-access checks above.
+- Saved mobile viewport screenshots at 390 × 844 CSS pixels in [`qa/`](../qa/): homepage, shop, product detail and contact. A wide desktop homepage was also visually reviewed in the live browser; that browser capture is attached to the session rather than archived in `qa/`.
+- Some source product photographs still contain black logo panels embedded in their pixels (including `piece-18.webp` and `piece-22.webp`). The user chose to provide approved clean originals; no photo retouching was done. Replacing/approving these images remains a launch dependency.
+
 ## Lighthouse and Core Web Vitals
 
-Lighthouse **13.7.0** ran on all six requested routes in both mobile and desktop modes against the final local build. Category scores are shown as Performance / Accessibility / Best Practices / SEO:
+Lighthouse **13.7.0** ran on all six requested routes in both mobile and desktop modes against the local build before the transparent logo integration. Category scores are shown as Performance / Accessibility / Best Practices / SEO:
 
 | Route | Mobile scores | Mobile LCP / CLS | Desktop scores | Desktop LCP / CLS |
 |---|---|---|---|---|
@@ -60,9 +68,9 @@ Lighthouse **13.7.0** ran on all six requested routes in both mobile and desktop
 | Services | 56 / 100 / 100 / 100 | 11.4 s / 0 | 55 / 100 / 100 / 100 | 11.5 s / 0.001 |
 | Cart | 56 / 100 / 100 / 69 | 11.4 s / 0 | 55 / 100 / 100 / 69 | 11.5 s / 0.001 |
 
-These are **local, uncompressed static-server lab results**, not expected production CDN scores. The template CSS is 1,923,105 bytes uncompressed; the local server does not reproduce Vercel's Brotli delivery. The cart SEO score is expected: the page explicitly has `noindex,follow`. INP was not reported. There is no available real-user monitoring or CrUX data, so field LCP/INP/CLS and Core Web Vitals status are **unknown**, not passed.
+These are **local, uncompressed static-server lab results**, not expected production CDN scores. The template CSS is 1,923,105 bytes uncompressed; the local server does not reproduce Vercel's Brotli delivery. The cart SEO score is expected: the page explicitly has `noindex,follow`. INP was not reported. The Lighthouse matrix has not been rerun after the logo integration. There is no available real-user monitoring or CrUX data, so field LCP/INP/CLS and Core Web Vitals status are **unknown**, not passed.
 
-The public Vercel preview was also audited on the same six routes at mobile and desktop sizes; its detailed score matrix is in [VERCEL_DEPLOYMENT_AUDIT.md](./VERCEL_DEPLOYMENT_AUDIT.md). Its Performance scores were 59–80 and lab LCP 3.4–5.1 s. That deployment predates the local fixes: its Lighthouse home findings included contrast and touch-target issues, and shop had a heading-order issue. The current local build scores 100 Accessibility on all six pages. A fresh approved preview must be tested before treating the accessibility fixes or performance as production-verified.
+The public Vercel preview was also audited on the same six routes at mobile and desktop sizes; its detailed score matrix is in [VERCEL_DEPLOYMENT_AUDIT.md](./VERCEL_DEPLOYMENT_AUDIT.md). Its Performance scores were 59–80 and lab LCP 3.4–5.1 s. That deployment predates the local fixes: its Lighthouse home findings included contrast and touch-target issues, and shop had a heading-order issue. The pre-logo local build scored 100 Accessibility on all six pages. A fresh approved preview must be tested before treating the accessibility fixes or performance as production-verified.
 
 No full WCAG certification, assistive-technology test, real-device test, or user-field performance measurement was performed.
 
@@ -76,15 +84,13 @@ No full WCAG certification, assistive-technology test, real-device test, or user
 
 ## Screenshots
 
-Captured from the final local build:
+Mobile viewport captures from the final local build:
 
 ![Final mobile homepage](qa/phase2-home-mobile.png)
 
 ![Final mobile shop](qa/phase2-shop-mobile.png)
 
 ![Final mobile product detail](qa/phase2-product-mobile.png)
-
-![Final desktop homepage](qa/phase2-home-desktop.png)
 
 ![Final mobile contact page](qa/phase2-contact-mobile.png)
 

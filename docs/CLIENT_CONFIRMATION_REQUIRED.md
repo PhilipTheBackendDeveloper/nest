@@ -4,8 +4,10 @@
 
 ## Brand, media and proof
 
-- [ ] Supply/approve the official logo master (preferably vector), header/footer variants, and approved colour use.
+- [x] Integrate the user-supplied logo as a transparent website asset for the header, footer and favicon; the supplied source is preserved.
+- [ ] Confirm the supplied logo is the approved master and approve its website treatment, colours and header/footer use.
 - [ ] Approve the specific Nest-owned product photographs used on the site, or supply replacements. Confirm ownership/permission for every photograph, video, watermark, logo, and third-party/customer image.
+- [ ] Provide approved clean, unwatermarked replacement originals for photographs with black logo panels embedded in the image pixels. Source photographs have not been retouched; these panels are not separate website overlays.
 - [ ] Approve or remove each customer testimonial, name, image, rating and institutional/project reference; retain written permissions.
 - [ ] Confirm the canonical Instagram/social URLs and the permitted display/use of their content.
 
