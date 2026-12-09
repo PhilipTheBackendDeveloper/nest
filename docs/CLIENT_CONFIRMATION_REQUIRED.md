@@ -1,12 +1,58 @@
-# Client confirmation required
+# Client confirmation required before public launch
 
-The current site is usable as a catalogue and email-led showroom enquiry experience. These items need a client answer before production release or before enabling related claims:
+**Status: awaiting client approval.** Public website content must not be treated as confirmation of rights, current operations, or product specifications. Reply with approved wording and assets, or mark each item “not applicable.”
 
-1. **Media rights and originals:** approve reuse of Nest's public gallery and logo, or provide master logo, original product photos and any planned videos. Confirm correct credit/watermark treatment and any photographs to remove.
-2. **Inventory:** official item names, categories, photos to item mapping, current availability, dimensions, materials, variations, and which items should actually be listed. Current labels are editorial descriptions only.
-3. **Prices:** approved current GHS prices per specific item/variant, effective dates, and whether delivery/tax/installation are included. Until then, keep “Request current price.”
-4. **Contact:** confirm No. 33 Dadeban Road address, all listed phone numbers, `info@nestfurnituregh.com`, opening hours, Instagram ownership and preferred primary contact channel. Confirm a WhatsApp Business number separately before adding WhatsApp.
-5. **Business claims:** preferred name, official slogan wording, attributed Habib Chammass quote, custom-design scope, furniture upgrading, delivery promise, and any history, client projects or branches to publish. Current site avoids disputed founding year and branch claims.
-6. **Operations:** final domain/hosting, desired enquiry submission service, privacy/legal pages, form retention policy, and whether online sales are planned. The current form opens an email draft; it does not submit on the website.
+## Brand, media and proof
 
-The client can place new assets in a clearly named folder and provide an item-to-photo list; the site build can then replace public gallery downloads with approved masters.
+- [ ] Supply/approve the official logo master (preferably vector), header/footer variants, and approved colour use.
+- [ ] Approve the specific Nest-owned product photographs used on the site, or supply replacements. Confirm ownership/permission for every photograph, video, watermark, logo, and third-party/customer image.
+- [ ] Approve or remove each customer testimonial, name, image, rating and institutional/project reference; retain written permissions.
+- [ ] Confirm the canonical Instagram/social URLs and the permitted display/use of their content.
+
+## Business and contact details
+
+- [ ] Confirm legal/public company name and approved slogan/brand wording. Do not publish a founding-year or experience claim until confirmed.
+- [ ] Confirm the primary phone and official **WhatsApp Business number**, including country code and whether it may be published.
+- [ ] Confirm all other phone numbers, monitored email address, and who receives/responds to enquiries.
+- [ ] Confirm showroom address: current site copy says Seraphim Surgicals Building, No. 33 Dadeban Road, North Industrial Area, Accra.
+- [ ] Confirm opening hours, including public holidays and Saturday hours.
+- [ ] Confirm whether the Lebanon branch claim is current and may be published; otherwise it remains omitted.
+
+## Catalogue approval
+
+The labels below are editorial descriptions based on public gallery photographs, not confirmed official product names. Please approve, rename, or remove each item and supply accurate final copy/specifications.
+
+| Current catalogue label | Approved name + description | Dimensions | Materials + finishes | Availability | Price / pricing model | Photo permission |
+|---|---|---|---|---|---|---|
+| Green carved lounge suite | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Gold carved console & mirror | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Carved dining chair pair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Cream carved sofa set | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Burgundy striped chair pair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Oval-back chair pair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Ornate living room set | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Ivory living room set | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Burgundy carved sofas | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Cream & gold sofa set | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Patterned high-back chair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Floral carved armchair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Carved bedroom suite | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Blue upholstered armchair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Ornate display cabinet | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Floral chair pair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Blue carved lounge suite | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Striped timber chair pair | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+- [ ] Confirm pricing policy: exact GHS price, indicative “From GH₵…”, or request-quote; specify which applies to ready stock vs custom work.
+- [ ] Confirm materials and species, upholstery/finish options, dimensions, lead times, care instructions and warranty per approved item. Do not infer these from appearance.
+- [ ] Confirm which products are in stock, made to order, discontinued, or unavailable for public display.
+
+## Policies and customer handling
+
+- [ ] Approve delivery areas, fees/minimums, free-delivery eligibility, installation, access/stairs, and intercity arrangements.
+- [ ] Provide the actual warranty terms, returns/exchanges/refund rules, cancellations and custom-order/deposit terms.
+- [ ] Confirm accepted payment methods and whether online transactions are planned. The current cart is a quote shortlist only.
+- [ ] Decide whether email-draft handoff is sufficient or approve a server-side enquiry service and its privacy/retention process.
+- [ ] Approve the privacy, terms, delivery, returns/refunds and cookie/storage drafts in [LEGAL_POLICY_DRAFTS.md](./LEGAL_POLICY_DRAFTS.md) with appropriate legal review.
+
+No unapproved factual claim, price, service guarantee, warranty, testimonial, image, or legal policy should be published.

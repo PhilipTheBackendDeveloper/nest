@@ -5,6 +5,8 @@
   const byId = new Map(items.map(item => [item.id, item]));
   const keyFav = 'nest-favorites-v1';
   const keyCart = 'nest-cart-v1';
+  let closeShopFilters = () => {};
+  let closeMobileMenu = () => {};
   const load = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
   };
@@ -43,6 +45,7 @@
   const renderState = () => {
     const cartCount = Object.values(cart).reduce((n, qty) => n + qty, 0);
     document.querySelectorAll('[data-cart-count]').forEach(node => node.textContent = String(cartCount));
+    document.querySelectorAll('.nest-cart-trigger').forEach(node => node.setAttribute('aria-label', `Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`));
     document.querySelectorAll('[data-fav-count]').forEach(node => node.textContent = String(favorites.size));
     document.querySelectorAll('[data-favorite]').forEach(button => {
       const on = favorites.has(button.dataset.favorite);
@@ -80,7 +83,7 @@
     if (event.target.closest('.nest-cart-close') || event.target === cartDrawer) { setCartOpen(false); return; }
     if (event.target.closest('#nest-cart-clear')) { cart={}; save(); renderState(); return; }
   });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') { setCartOpen(false); closeMenus(); } });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') { setCartOpen(false); closeMenus(); closeShopFilters(); closeMobileMenu(); } });
   renderState();
 
   // Template mega menus retain their hover behavior and gain click/keyboard control.
@@ -92,8 +95,10 @@
   document.addEventListener('click', event => { if (!event.target.closest('.tft-mega--has-dropdown')) closeMenus(); });
   const mobileButton=document.querySelector('#nest-menu-toggle');
   const mobileNav=document.querySelector('#nest-mobile-nav');
-  mobileButton?.addEventListener('click', () => { const open=mobileNav.hidden; mobileNav.hidden=!open; mobileButton.setAttribute('aria-expanded',String(open)); mobileButton.setAttribute('aria-label',open?'Close menu':'Open menu'); });
-  mobileNav?.addEventListener('click',event=>{ if(event.target.closest('a')) { mobileNav.hidden=true; mobileButton.setAttribute('aria-expanded','false'); } });
+  const setMobileMenuOpen=open=>{mobileNav.hidden=!open;mobileButton.setAttribute('aria-expanded',String(open));mobileButton.setAttribute('aria-label',open?'Close menu':'Open menu');};
+  closeMobileMenu=()=>{if(!mobileNav?.hidden){setMobileMenuOpen(false);mobileButton.focus();}};
+  mobileButton?.addEventListener('click', () => { setMobileMenuOpen(mobileNav.hidden); });
+  mobileNav?.addEventListener('click',event=>{ if(event.target.closest('a')) setMobileMenuOpen(false); });
 
   // Split hero slider uses three real Nest gallery pieces.
   const hero = document.querySelector('#nest-hero-image');
@@ -138,8 +143,39 @@
     const clear=()=>{search.value='';sort.value='featured';checks.forEach(x=>x.checked=false);writeUrl();render();search.focus();};
     document.querySelector('#tft-shop-clear-filters')?.addEventListener('click',clear);document.querySelector('#nest-empty-clear')?.addEventListener('click',clear);
     const panel=document.querySelector('#tft-shop-filters');
-    document.querySelector('#tft-shop-open-filters')?.addEventListener('click',()=>panel.classList.add('nest-filters-open'));
-    document.querySelector('#tft-shop-close-filters')?.addEventListener('click',()=>panel.classList.remove('nest-filters-open'));
+    const openFilters=document.querySelector('#tft-shop-open-filters');
+    const closeFilters=document.querySelector('#tft-shop-close-filters');
+    const backdrop=document.querySelector('#nest-filter-backdrop');
+    const openShopFilters=()=>{
+      panel.classList.add('nest-filters-open');
+      panel.setAttribute('role','dialog');
+      panel.setAttribute('aria-modal','true');
+      panel.setAttribute('aria-hidden','false');
+      backdrop.hidden=false;
+      document.body.classList.add('nest-filters-visible');
+      closeFilters.focus();
+    };
+    closeShopFilters=()=>{
+      if(!panel.classList.contains('nest-filters-open')) return;
+      panel.classList.remove('nest-filters-open');
+      panel.removeAttribute('role');
+      panel.removeAttribute('aria-modal');
+      panel.setAttribute('aria-hidden','true');
+      backdrop.hidden=true;
+      document.body.classList.remove('nest-filters-visible');
+      openFilters.focus();
+    };
+    openFilters?.addEventListener('click',openShopFilters);
+    closeFilters?.addEventListener('click',closeShopFilters);
+    backdrop?.addEventListener('click',closeShopFilters);
+    panel.addEventListener('keydown',event=>{
+      if(event.key!=='Tab') return;
+      const focusable=[...panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled])')].filter(node=>node.getClientRects().length);
+      if(!focusable.length) { event.preventDefault(); return; }
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first) { event.preventDefault(); last.focus(); }
+      else if(!event.shiftKey&&document.activeElement===last) { event.preventDefault(); first.focus(); }
+    });
     document.querySelector('#tft-btn-grid4')?.addEventListener('click',()=>{grid.className='tft-shop-grid tft-shop-grid--4col';document.querySelector('#tft-btn-grid4').classList.add('tft-shop-controls__mode-btn--active');document.querySelector('#tft-btn-grid2').classList.remove('tft-shop-controls__mode-btn--active');});
     document.querySelector('#tft-btn-grid2')?.addEventListener('click',()=>{grid.className='tft-shop-grid tft-shop-grid--2col';document.querySelector('#tft-btn-grid2').classList.add('tft-shop-controls__mode-btn--active');document.querySelector('#tft-btn-grid4').classList.remove('tft-shop-controls__mode-btn--active');});
     window.addEventListener('popstate',readUrl);readUrl();
@@ -147,9 +183,11 @@
 
   const form=document.querySelector('#nest-enquiry-form');
   if(form){
-    const params=new URLSearchParams(location.search), piece=params.get('piece'), cartItems=params.get('items');
-    if(piece) form.elements.message.value=`I am interested in ${piece}. Please share the current price, availability and item details.`;
+    const params=new URLSearchParams(location.search), piece=params.get('piece'), cartItems=params.get('items'), service=params.get('service');
     if(cartItems) form.elements.message.value=`Please quote these pieces: ${cartItems}. Please confirm availability and item details.`;
+    else if(piece) form.elements.message.value=`I am interested in ${piece}. Please share the current price, availability and item details.`;
+    else if(service==='custom') form.elements.message.value='I would like to enquire about custom furniture. Please advise what details you need and how to request a quote.';
+    else if(service==='upgrading') form.elements.message.value='I would like to enquire about furniture upgrading. Please advise what photos and details you need to assess the work.';
     form.addEventListener('submit',event=>{
       event.preventDefault();const error=document.querySelector('#nest-form-error');
       if(!form.checkValidity()){error.hidden=false;form.reportValidity();return;}
