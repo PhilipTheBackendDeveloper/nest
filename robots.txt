@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /assets/img/
+Sitemap: https://nestfurnituregh.com/sitemap.xml

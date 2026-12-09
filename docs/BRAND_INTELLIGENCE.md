@@ -1,0 +1,7 @@
+# Nest brand intelligence
+
+Observed 8 December 2026 from [official home](https://nestfurnituregh.com/), [About](https://nestfurnituregh.com/about/), [Services](https://nestfurnituregh.com/services/), and [Products Gallery](https://nestfurnituregh.com/products-gallery/), cross-checked against the supplied research dossier. The official slogan is **“The home of antique furniture.”** Gallery imagery emphasizes elaborate carved frames, substantial seating, ornamental gold details, mirrors, upholstered chairs, and coordinated sets. The [Instagram account supplied by the client](https://www.instagram.com/nestfurniture.gh/) could not be reliably read in this environment; no social-only fact was inferred from it.
+
+The implementation uses the official logo artwork and gallery photography. The near-black, ivory, antique-gold and burgundy palette, editorial serif headings, DM Sans interface text, spacing, and layout are **website design interpretations**, not an asserted official brand guide. The logo lettering was retained as artwork rather than recreated as a font.
+
+Nest's own site describes custom design, adapting selections, and upgrading old furniture. Website copy uses those offerings without adding unsupported workshop methods, delivery promises, awards, materials, or client projects. No founding year or Lebanon branch is stated because the supplied research reported conflicting or unconfirmed evidence.
